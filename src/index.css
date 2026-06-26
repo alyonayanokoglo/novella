@@ -1,0 +1,1382 @@
+@import url('https://fonts.googleapis.com/css2?family=Bounded:wght@400;700;900&family=Montserrat:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --game-width: 390px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #050709;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  max-width: var(--game-width);
+  margin: 0 auto;
+}
+
+@media (min-width: 420px) {
+  #root {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.splashScreen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.appShell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: game;
+  background: #090d12;
+}
+
+.introFlowLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.introFlowLayer.splashScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.introFlowLayer.introScreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  --intro-bottom-gap: 1rem;
+  padding: 1rem;
+  padding-bottom: calc(var(--intro-bottom-gap) + env(safe-area-inset-bottom, 0px));
+}
+
+.introExitingToStory {
+  animation: introToStoryFadeOut 1s ease-in-out forwards;
+  pointer-events: none;
+}
+
+.splashScreen .backgroundLayer,
+.introScreen .backgroundLayer,
+.novelApp .backgroundLayer {
+  filter: none;
+  transform: none;
+}
+
+.splashOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.splashTitle {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-family: "Bounded", "Montserrat", system-ui, sans-serif;
+  font-size: clamp(1.4rem, 3.1cqw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.officeSplashButton {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.officeSplashContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  animation: officeSplashContentEnter 0.85s ease-out both;
+}
+
+.officeSplashLoader {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+}
+
+.officeSplashLoaderSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.officeSplashLoaderTrack,
+.officeSplashLoaderProgress {
+  fill: none;
+  stroke-width: 8;
+}
+
+.officeSplashLoaderTrack {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.officeSplashLoaderProgress {
+  stroke: #58b0ff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+  filter: drop-shadow(0 0 10px rgba(88, 176, 255, 0.45));
+}
+
+.officeSplashPercent {
+  position: absolute;
+  font-family: "Bounded", "Montserrat", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.officeSplashTitle {
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-family: "Bounded", "Montserrat", system-ui, sans-serif;
+  font-size: clamp(1.35rem, 4.8cqw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.introScreen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  --intro-bottom-gap: 1rem;
+  padding: 1rem;
+  padding-bottom: calc(var(--intro-bottom-gap) + env(safe-area-inset-bottom, 0px));
+}
+
+.introOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.35) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.introPanel {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 420px);
+  background: #fff;
+  color: #1c1c1c;
+  border: 3px solid #0f8eff;
+  border-radius: 16px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.introStepTransition {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  will-change: opacity;
+}
+
+.introStepTransitionIdle {
+  opacity: 1;
+}
+
+.introStepTransitionEntering {
+  opacity: 0;
+  animation: introStepFadeIn 0.45s ease-out forwards;
+}
+
+.introStepTransitionEntering.introStepTransitionOffice {
+  animation: introStepOfficeFadeIn 0.8s ease-out forwards;
+}
+
+.introStepTransitionLeaving {
+  opacity: 1;
+  pointer-events: none;
+  animation: introStepFadeOut 0.55s ease-in forwards;
+}
+
+.introPanelWelcome,
+.introPanelCharacter,
+.introPanelName {
+  position: relative;
+  z-index: 2;
+  margin-bottom: var(--intro-bottom-gap, 1rem);
+}
+
+.introCharacterLayout {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.introCharacterPreview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.introCharacterSprite {
+  position: absolute;
+  left: 50%;
+  bottom: -8.8rem;
+  width: clamp(320px, 82cqw, 390px);
+  height: min(108dvh, 980px);
+  transform: translateX(-50%);
+}
+
+.introCharacterImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  will-change: opacity, transform;
+}
+
+.introCharacterImageEntering {
+  z-index: 2;
+  animation: introCharacterEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.introCharacterImageLeaving {
+  z-index: 1;
+  animation: introCharacterLeave 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.introPickerLabelSwitch {
+  animation: introLabelSwitch 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.introArrowButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes introCharacterEnter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--switch-offset, 36px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes introCharacterLeave {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--switch-offset, 36px) * -1));
+  }
+}
+
+@keyframes introLabelSwitch {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introCharacterImageEntering,
+  .introCharacterImageLeaving,
+  .introPickerLabelSwitch {
+    animation: none;
+  }
+}
+
+.introEyebrow {
+  margin: 0 0 0.35rem;
+  color: #58b0ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.introTitle {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.5rem, 5cqw, 2rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.introTitleSmall {
+  font-size: clamp(1.25rem, 4.5cqw, 1.6rem);
+}
+
+.introSubtitle {
+  margin: 0 0 1.1rem;
+  color: rgba(21, 26, 35, 0.78);
+  font-size: clamp(0.92rem, 3.4cqw, 1rem);
+  line-height: 1.45;
+}
+
+.introPanelHint {
+  margin: 0 0 0.85rem;
+  color: rgba(21, 26, 35, 0.72);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.introPicker {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.introPickerLabel {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.introArrowButton {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #d6ecff;
+  border-radius: 10px;
+  background: #58b0ff;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.introArrowIcon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.introArrowButton:hover {
+  background: #4a9eff;
+  transform: translateY(-1px);
+}
+
+.introPrimaryButton {
+  width: 100%;
+  border: 3px solid #d6ecff;
+  border-radius: 12px;
+  background: #58b0ff;
+  color: #fff;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 142, 255, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.introPrimaryButton:hover:not(:disabled) {
+  background: #4a9eff;
+  transform: translateY(-1px);
+}
+
+.introPrimaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.introNameForm {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.introNameInput {
+  width: 100%;
+  border: 2px solid #d6ecff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: #1c1c1c;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.introNameInput:focus {
+  border-color: #58b0ff;
+  box-shadow: 0 0 0 3px rgba(88, 176, 255, 0.22);
+}
+
+@keyframes introReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introStepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introToStoryFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes storyAppFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes storyUiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introStepFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes introStepFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introStepOfficeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes officeSplashContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introStepTransition {
+    transition: none;
+    animation: none;
+    will-change: auto;
+  }
+
+  .introStepTransitionEntering,
+  .introStepTransitionLeaving,
+  .introStepTransitionIdle {
+    opacity: 1;
+    animation: none;
+  }
+
+  .introExitingToStory,
+  .novelApp.novelAppStoryEnter,
+  .novelApp.novelAppReady,
+  .uiLayer.uiLayerStoryEnter,
+  .uiLayer.uiLayerReady {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.novelApp {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+.novelApp.novelAppStoryEnter {
+  opacity: 1;
+}
+
+.novelAppStoryEnter .uiLayer.uiLayerStoryEnter {
+  opacity: 0;
+  animation: storyUiFadeIn 1s ease-in-out forwards;
+}
+
+.novelAppStoryEnter .dialogueShell {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.novelAppReady {
+  opacity: 1;
+  animation: none;
+}
+
+.uiLayerReady {
+  animation: none;
+  opacity: 1;
+}
+
+.backgroundLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+.fallbackLayer {
+  background: #000;
+}
+
+.backgroundLayer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.06) 55%);
+}
+
+.artLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  animation: artReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.characterLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.characterSprite {
+  position: absolute;
+  bottom: -5.8rem;
+  width: clamp(300px, 74cqw, 420px);
+  height: min(100dvh, 920px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.character-anna.characterRight {
+  animation: annaEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.character-player.characterLeft {
+  animation: playerEnter 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.character-player.characterCenter {
+  animation: playerEnter 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.character-anna.characterRight.characterLeaving {
+  animation: annaLeave 0.56s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.character-player.characterLeft.characterLeaving {
+  animation: playerLeave 0.56s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.character-player.characterCenter.characterLeaving {
+  animation: playerLeave 0.56s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.characterImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.35));
+}
+
+.characterLeft {
+  left: -3%;
+}
+
+.characterCenter {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.characterRight {
+  right: -3%;
+}
+
+.character-anna {
+  width: clamp(320px, 82cqw, 390px);
+  height: min(108dvh, 980px);
+  bottom: -8.8rem;
+}
+
+.character-anna.characterRight {
+  right: -23%;
+  left: auto;
+}
+
+.character-player {
+  width: clamp(320px, 82cqw, 390px);
+  height: min(108dvh, 980px);
+  bottom: -8.8rem;
+}
+
+.character-player.characterLeft {
+  left: -12%;
+  right: auto;
+}
+
+.characterLabel {
+  position: absolute;
+  left: 50%;
+  bottom: 0.8rem;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.18rem 0.58rem;
+  font-size: 0.72rem;
+}
+
+.menuToggleButton {
+  position: absolute;
+  top: calc(0.55rem + env(safe-area-inset-top));
+  right: calc(0.55rem + env(safe-area-inset-right));
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.38rem 0.7rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.menuToggleButton:hover {
+  background: rgba(23, 23, 23, 0.8);
+}
+
+.menuOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.menuPanel {
+  width: min(360px, 100%);
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.menuTitle {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.menuItems {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.menuItemButton {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.menuItemButton:hover {
+  background: rgba(88, 176, 255, 0.24);
+}
+
+.menuNotice {
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.6rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9;
+  margin: 0;
+  max-width: calc(100% - 1rem);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.statChangeNotice {
+  position: absolute;
+  top: calc(3.4rem + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fff;
+  color: #1c1c1c;
+  border: 2px solid #0f8eff;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.statChangeNotice.uiShell {
+  transform: translateX(-50%) translateY(8px);
+}
+
+.statChangeNotice.uiShellVisible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.statChangeNotice.uiShellExiting {
+  transform: translateX(-50%) translateY(8px);
+}
+
+.statChangeLabel {
+  color: #1c1c1c;
+}
+
+.statChangeDelta {
+  font-weight: 700;
+}
+
+.statChangeNoticePositive .statChangeDelta {
+  color: #0f8eff;
+}
+
+.statChangeNoticeNegative .statChangeDelta {
+  color: #e04848;
+}
+
+.uiLayer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: min(86%, 390px);
+  max-width: 390px;
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+  transition: opacity 0.52s ease;
+}
+
+.uiLayer:not(.uiLayerStoryEnter):not(.uiLayerReady) {
+  animation: uiReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiLayer.withNarratorSay {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.uiLayer.withHeroSay {
+  top: 60%;
+  transform: translate(-50%, -50%);
+}
+
+.uiLayer.withChoices {
+  top: 60%;
+  transform: translate(-50%, -48%);
+  max-height: calc(100dvh - 6.2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.uiShell {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiShellVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.uiShellExiting {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.dialogueShell {
+  position: relative;
+  background: #fff;
+  color: #1c1c1c;
+  border: 2px solid #0f8eff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  padding: 20px 15px 14px;
+}
+
+.dialogueShellPlaceholder {
+  min-height: 100px;
+}
+
+.dialogueShellPlaceholder .dialogueText {
+  min-height: 4.2em;
+  line-height: 1.35;
+}
+
+.namePlate {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  margin: 0;
+  border-radius: 10px;
+  background: #58b0ff;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 600;
+  border: 2px solid #d6ecff;
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(15, 142, 255, 0.2);
+}
+
+.namePlatePlaceholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 5px 14px;
+  margin: 0;
+  border-radius: 10px;
+  background: #58b0ff;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 2px solid #d6ecff;
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(15, 142, 255, 0.2);
+}
+
+.dialogueText {
+  margin: 0;
+  line-height: 1.35;
+  font-size: clamp(16px, 4.6cqw, 19px);
+  font-weight: 400;
+  min-height: 0;
+  letter-spacing: normal;
+}
+
+.dialogueHint {
+  margin: 0.65rem 0 0;
+  color: rgba(21, 26, 35, 0.66);
+  font-size: 0.82rem;
+}
+
+.choicesShell {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-height: min(42dvh, 290px);
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.choiceButton {
+  width: 100%;
+  text-align: left;
+  border: 2px solid #d6ecff;
+  background: #58b0ff;
+  color: #fff;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.28;
+  min-height: 48px;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(15, 142, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.choiceButton:hover {
+  background: #4a9eff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(15, 142, 255, 0.3);
+}
+
+.uiShellExiting .choiceButton,
+.choiceButton:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes artReveal {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes characterReveal {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes annaEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(72px) translateY(18px) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-8px) translateY(0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes playerEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-64px) translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes annaLeave {
+  from {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(28px) translateY(14px);
+  }
+}
+
+@keyframes playerLeave {
+  from {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-28px) translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-anna.characterRight,
+  .character-player.characterLeft {
+    animation: none;
+  }
+
+  .character-anna.characterRight.characterLeaving,
+  .character-player.characterLeft.characterLeaving {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+}
+
+@keyframes uiReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialoguePlaceholderReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@container game (max-width: 360px) {
+  .uiLayer {
+    width: calc(100% - 1.6rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-width: none;
+    min-width: 0;
+  }
+
+  .dialogueShell {
+    padding: 18px 12px 12px;
+  }
+
+  .namePlate {
+    top: -14px;
+    left: 14px;
+    padding: 4px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .namePlatePlaceholder {
+    top: -14px;
+    left: 14px;
+    min-width: 42px;
+    padding: 4px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .dialogueText {
+    font-size: clamp(15px, 4.8cqw, 17px);
+    line-height: 1.5;
+    min-height: 0;
+  }
+
+  .choicesShell {
+    max-height: min(46dvh, 320px);
+  }
+
+  .choiceButton {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 9px;
+    min-height: 46px;
+  }
+
+  .characterSprite {
+    width: clamp(300px, 78cqw, 380px);
+    height: min(100dvh, 860px);
+    bottom: -5.6rem;
+  }
+
+  .character-anna {
+    width: clamp(315px, 84cqw, 360px);
+    height: min(106dvh, 930px);
+    bottom: -8.9rem;
+  }
+
+  .character-anna.characterRight {
+    right: -25%;
+    left: auto;
+  }
+
+  .character-player {
+    width: clamp(315px, 84cqw, 360px);
+    height: min(106dvh, 930px);
+    bottom: -8.9rem;
+  }
+
+  .character-player.characterLeft {
+    left: -14%;
+    right: auto;
+  }
+
+  .introCharacterSprite {
+    width: clamp(315px, 84cqw, 360px);
+    height: min(106dvh, 930px);
+    bottom: -8.9rem;
+  }
+
+}
+
+.endScreenShell {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  pointer-events: auto;
+}
+
+.endScreenCard {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 24px;
+  padding: 28px 18px 32px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 40px rgba(88, 176, 255, 0.16);
+  text-align: center;
+  color: #0f1220;
+}
+
+.endScreenTitle {
+  margin: 0;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 5cqw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.endScreenText {
+  margin: 14px auto 0;
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(15, 18, 32, 0.72);
+}
+
+.endScreenActions {
+  margin-top: 18px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.endScreenVkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #0f8eff !important;
+  background: #fff;
+  border: 1px solid #0f8eff;
+  box-shadow: 0 4px 14px rgba(88, 176, 255, 0.12);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+
+.endScreenVkButton:hover {
+  border-color: #58b0ff;
+  box-shadow: 0 8px 22px rgba(88, 176, 255, 0.2);
+}
+
+.endScreenVkButton:active {
+  transform: scale(0.98);
+}
+
+.endScreenVkButton svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.endScreenRestartButton {
+  border: 1px solid rgba(15, 18, 32, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  width: 100%;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1c1c;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.endScreenRestartButton:hover {
+  background: rgba(15, 18, 32, 0.04);
+}
+
